@@ -65,7 +65,7 @@ class PacketCapture:
         interface: str = "Wi-Fi",
         packet_count: Optional[int] = None,
         bpf_filter: Optional[str] = "ip or ip6",
-        display_filter: Optional[str] = "tcp.port == 3000",
+        display_filter: Optional[str] = None,
         callback: Optional[Callable[[dict], Any]] = None,
         output_csv: Optional[str] = None,
         feature_extractor: Optional[FeatureExtractor] = None,
@@ -96,6 +96,12 @@ class PacketCapture:
             csv_writer.open()
             owns_writer = True
 
+        if display_filter is None:
+            print("display filter is none")
+        
+        else:
+            print(f"display filter is {display_filter}")
+            
         capture = pyshark.LiveCapture(
             interface=interface,
             bpf_filter=bpf_filter,
